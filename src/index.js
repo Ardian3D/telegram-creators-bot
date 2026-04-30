@@ -2,6 +2,7 @@
 
 require('dotenv').config();
 const { Telegraf } = require('telegraf');
+const http = require('http');
 
 const startCommand = require('./commands/start');
 const { aboutGroupCommand, handleAboutGroupEdit, handleAboutGroupMessage } = require('./commands/aboutGroup');
@@ -160,6 +161,18 @@ bot.on('my_chat_member', async (ctx) => {
       { parse_mode: 'Markdown' }
     );
   }
+});
+
+// =============================================
+// HEALTH CHECK SERVER (untuk Render / Koyeb)
+// =============================================
+
+const PORT = process.env.PORT || 3000;
+http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end('Bot is running!');
+}).listen(PORT, () => {
+  console.log(`✅ Health check server on port ${PORT}`);
 });
 
 // =============================================
