@@ -14,7 +14,7 @@ npm install
 ### 2. Setup file `.env`
 Isi file `.env` dengan data kamu:
 ```
-BOT_TOKEN=8234259999:AAFQ0GghH3HTcUs6-hmLSfCWsOl3UQWuohg
+BOT_TOKEN=your_bot_token
 SUPABASE_URL=https://xxxx.supabase.co
 SUPABASE_SERVICE_KEY=eyJxxxxxx
 OWNER_ID=123456789
